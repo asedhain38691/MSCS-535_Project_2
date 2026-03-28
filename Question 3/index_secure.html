@@ -1,0 +1,35 @@
+<form id="commentForm">
+  <input type="text" id="username" placeholder="Enter your name" />
+  <textarea id="comment" placeholder="Leave a comment..."></textarea>
+  <button type="submit">Post</button>
+</form>
+<div id="commentSection"></div>
+
+<script>
+  // This sanitizes all user input before inserting into the DOM
+  function sanitizeHTML(str) {
+    const div = document.createElement("div");
+    // textContent encodes all HTML entities making sure that no tags can be injected
+    div.textContent = str;
+    return div.innerHTML; // Returns escaped string e.g. &lt;script&gt;
+  }
+
+  document.getElementById("commentForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const username = sanitizeHTML(document.getElementById("username").value);
+    const comment = sanitizeHTML(document.getElementById("comment").value);
+
+    // Here the Escaped values are safe to interpolate into innerHTML
+    document.getElementById("commentSection").innerHTML +=
+      `<p><strong>${username}</strong>: ${comment}</p>`;
+
+    // textContent avoids innerHTML entirely
+    const p = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = document.getElementById("username").value;
+    p.appendChild(strong);
+    p.appendChild(document.createTextNode(": " + document.getElementById("comment").value));
+    document.getElementById("commentSection").appendChild(p);
+  });
+</script>

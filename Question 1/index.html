@@ -1,0 +1,21 @@
+<form id="commentForm">
+  <input type="text" id="username" placeholder="Enter your name" />
+  <textarea id="comment" placeholder="Leave a comment..."></textarea>
+  <button type="submit">Post</button>
+</form>
+<div id="commentSection"></div>
+
+<script>
+  // This part is unsanitized and input is injected directly into the DOM
+  document.getElementById("commentForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const comment = document.getElementById("comment").value;
+
+    // innerHTML trusts raw user input and attacker can inject <script> tags
+    document.getElementById("commentSection").innerHTML +=
+      `<p><strong>${username}</strong>: ${comment}</p>`;
+  });
+</script>
+```
